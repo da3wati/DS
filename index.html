@@ -613,25 +613,34 @@ openButton.addEventListener('click', async () => {
 
     coverVideo.muted = true;
     coverVideo.currentTime = 0;
+
+    // Keep the video cover visible while it plays.
+    // The invitation appears after the cover video ends.
     coverVideo.play().catch(error => {
         console.log("Cover video playback:", error);
+        revealInvitation();
     });
 
-    // Reveal the invitation while its background video starts
-    video.play().catch(error => {
-        console.log("Background video playback:", error);
-    });
+});
 
+
+// Reveal the invitation after the cover video finishes
+function revealInvitation() {
     coverScreen.classList.add('opening');
 
     setTimeout(() => {
         coverScreen.classList.add('hidden');
         invitation.classList.add('visible');
+
+        video.play().catch(error => {
+            console.log("Background video playback:", error);
+        });
+
         musicButton.classList.add('show');
     }, 1200);
+}
 
-});
-
+coverVideo.addEventListener('ended', revealInvitation);
 
 // COUNTDOWN TO THE WEDDING
 function updateCountdown() {
