@@ -1,0 +1,679 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ead8c4">
+<title>Dina & Samir | Wedding Invitation</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #100d0a;
+    overflow-x: hidden;
+}
+
+/* ENVELOPE SCREEN */
+
+#coverScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e9d7c6;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.envelope {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    background: transparent;
+    perspective: 1200px;
+    transition: transform 1.2s ease, opacity 1s ease;
+}
+
+.cover-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+    box-shadow: none;
+    background: #100d0a;
+}
+
+.cover-prompt {
+    position: absolute;
+    bottom: 9%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #fff0d2;
+    text-shadow: 0 2px 8px #0009;
+    animation: pulse 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: .45; }
+    50% { opacity: 1; }
+}
+
+#coverScreen.opening .envelope {
+    transform: scale(1.15) rotateX(12deg);
+    opacity: 0;
+}
+
+#coverScreen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* INVITATION */
+
+#invitation {
+    display: none;
+    position: relative;
+    min-height: 100vh;
+    color: white;
+    overflow: hidden;
+    animation: reveal 2s ease forwards;
+}
+
+#invitation.visible {
+    display: block;
+}
+
+@keyframes reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#backgroundVideo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.video-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 12, 10, .48),
+        rgba(20, 12, 10, .65),
+        rgba(20, 12, 10, .75)
+    );
+}
+
+.invitation-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    padding: 45px 22px 65px;
+    text-align: center;
+}
+
+/* QURANIC VERSE */
+
+.quran-verse {
+    color: #fff0d2;
+    font-size: clamp(25px, 6vw, 34px);
+    line-height: 1.9;
+    margin: 0 auto 22px;
+    direction: rtl;
+    text-shadow: 0 2px 12px #0009;
+}
+
+.quran-reference {
+    color: #e5c48c;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    margin: 22px 0 32px;
+}
+
+.countdown-item {
+    border: 1px solid #d9b77a99;
+    background: #21171155;
+    padding: 13px 5px;
+    backdrop-filter: blur(5px);
+}
+
+.countdown-number {
+    display: block;
+    color: #fff0d2;
+    font-size: clamp(25px, 6vw, 34px);
+    line-height: 1.2;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+    display: block;
+    color: #dfbd82;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 7px;
+}
+
+/* DECORATION */
+
+.top-label {
+    color: #f1d7a4;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+.gold-line {
+    width: 100px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #e4bd76, transparent);
+    margin: 25px auto;
+}
+
+/* NAMES */
+
+.names-image {
+    width: 95%;
+    max-width: 490px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 15px;
+    filter: drop-shadow(0 5px 15px #0008);
+}
+
+.subtitle {
+    font-size: 25px;
+    font-style: italic;
+    color: #f3dfbc;
+    margin: 15px 0;
+}
+
+.description {
+    font-size: 21px;
+    line-height: 1.5;
+    color: #f9eee0;
+    margin: 20px auto;
+}
+
+/* DATE */
+
+.date-box {
+    border-top: 1px solid #d9b77a;
+    border-bottom: 1px solid #d9b77a;
+    padding: 22px 10px;
+    margin: 30px 0;
+}
+
+.date-box .day {
+    font-size: 23px;
+    color: #f1d4a0;
+}
+
+.date-box .date {
+    font-size: clamp(30px, 8vw, 43px);
+    font-weight: 600;
+    color: #fff0d2;
+    letter-spacing: 1px;
+}
+
+/* DETAILS */
+
+.detail {
+    margin: 28px 0;
+}
+
+.detail-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #dfbd82;
+    margin-bottom: 8px;
+}
+
+.detail-value {
+    font-size: 25px;
+    color: #fff0dc;
+}
+
+/* HALL IMAGE */
+
+.hall-frame {
+    width: 100%;
+    margin: 35px auto;
+    padding: 7px;
+    border: 1px solid #d8b77d;
+    background: #d8b77d22;
+}
+
+.hall-frame img {
+    width: 100%;
+    display: block;
+    max-height: 420px;
+    object-fit: cover;
+}
+
+.hall-caption {
+    margin-top: 15px;
+    font-size: 22px;
+    color: #f5dfb9;
+}
+
+/* NO PHOTO */
+
+.no-photo {
+    margin: 45px auto 30px;
+    border: 1px solid #d7b67b;
+    padding: 20px 12px;
+    color: #f4d9aa;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 2px;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 370px;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 40px;
+    color: #e8c99a;
+    font-size: 22px;
+    font-style: italic;
+}
+
+/* MUSIC BUTTON */
+
+.music-control {
+    position: fixed;
+    z-index: 20;
+    top: 18px;
+    right: 18px;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 1px solid #e5c48c;
+    background: #211711aa;
+    color: #f3d9a9;
+    font-size: 19px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+}
+
+.music-control.show {
+    display: flex;
+}
+
+@media (max-width: 480px) {
+    .invitation-content {
+        padding: 55px 20px 45px;
+    }
+
+    .description {
+        font-size: 19px;
+    }
+
+    .detail-value {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER / ENVELOPE -->
+
+<div id="coverScreen">
+
+    <button class="envelope" id="openInvitation"
+            aria-label="Open wedding invitation">
+
+        <video id="coverVideo" class="cover-video"
+               playsinline preload="auto" muted>
+            <source src="cover.mp4" type="video/mp4">
+        </video>
+        <span class="cover-prompt">TOUCH TO OPEN</span>
+
+    </button>
+
+</div>
+
+
+<!-- MUSIC -->
+
+<audio id="weddingMusic" src="music.mp3" loop preload="auto"></audio>
+
+<button class="music-control" id="musicButton" aria-label="Toggle music">
+    ♪
+</button>
+
+
+<!-- MAIN INVITATION -->
+
+<main id="invitation">
+
+    <!-- VIDEO BACKGROUND -->
+
+    <video id="backgroundVideo"
+           autoplay
+           muted
+           loop
+           playsinline
+           preload="auto">
+
+        <source src="background.mp4" type="video/mp4">
+
+    </video>
+
+    <div class="video-overlay"></div>
+
+
+    <!-- INVITATION CONTENT -->
+
+    <section class="invitation-content">
+
+        <div class="quran-verse">
+            وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+            <div class="quran-reference">سورة الروم · الآية 21</div>
+        </div>
+
+        <div class="gold-line"></div>
+
+        <div class="top-label">
+            YOU ARE CORDIALLY INVITED
+        </div>
+
+        <div class="gold-line"></div>
+
+        <!-- COUPLE NAMES -->
+
+        <img
+            src="names.png"
+            alt="Dina and Samir"
+            class="names-image"
+        >
+
+        <div class="subtitle">
+            Invitation au Mariage
+        </div>
+
+        <p class="description">
+            Nous avons le plaisir de vous inviter
+            à célébrer avec nous notre mariage.
+        </p>
+
+
+        <!-- DATE -->
+
+        <div class="date-box">
+
+            <div class="day">Lundi</div>
+
+            <div class="date">
+                14 Décembre 2026
+            </div>
+
+        </div>
+
+        <!-- COUNTDOWN -->
+        <div class="detail-label">COMPTE À REBOURS</div>
+        <div class="countdown" id="countdown">
+            <div class="countdown-item">
+                <span class="countdown-number" id="days">00</span>
+                <span class="countdown-label">JOURS</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="hours">00</span>
+                <span class="countdown-label">HEURES</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="minutes">00</span>
+                <span class="countdown-label">MINUTES</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="seconds">00</span>
+                <span class="countdown-label">SECONDES</span>
+            </div>
+        </div>
+
+        <!-- TIME -->
+
+        <div class="detail">
+
+            <div class="detail-label">
+                HEURE
+            </div>
+
+            <div class="detail-value">
+                14h00
+            </div>
+
+        </div>
+
+
+        <div class="gold-line"></div>
+
+
+        <!-- RECEPTION -->
+
+        <div class="detail">
+
+            <div class="detail-label">
+                RÉCEPTION
+            </div>
+
+            <div class="detail-value">
+                Après-midi & Dîner
+            </div>
+
+        </div>
+
+
+        <div class="gold-line"></div>
+
+
+        <!-- LOCATION -->
+
+        <div class="detail">
+
+            <div class="detail-label">
+                LIEU DE RÉCEPTION
+            </div>
+
+            <div class="detail-value">
+                Salle des fêtes Lydia
+                <br>
+                Chéraga
+            </div>
+
+        </div>
+
+
+        <!-- HALL IMAGE -->
+
+        <div class="hall-frame">
+
+            <img src="hall.jpg" alt="Salle des fêtes Lydia">
+
+        </div>
+
+
+        <div class="hall-caption">
+            Nous serons heureux de vous accueillir
+        </div>
+
+
+        <!-- NO PHOTOGRAPHY - FINAL NOTICE -->
+
+        <div class="gold-line"></div>
+
+        <div class="no-photo">
+
+            <div style="font-size:30px; margin-bottom:8px;">
+                ✕
+            </div>
+
+            INTERDIT DE PHOTOGRAPHIER
+
+            <br>
+
+            Merci de respecter cette consigne.
+
+        </div>
+
+        <div class="gold-line"></div>
+
+        <div class="footer">
+            Nous attendons votre présence avec joie
+            <br>
+            Dina &amp; Samir
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+const coverScreen = document.getElementById('coverScreen');
+const openButton = document.getElementById('openInvitation');
+const invitation = document.getElementById('invitation');
+
+const music = document.getElementById('weddingMusic');
+const musicButton = document.getElementById('musicButton');
+
+const video = document.getElementById('backgroundVideo');
+const coverVideo = document.getElementById('coverVideo');
+
+let opened = false;
+
+
+// OPEN INVITATION
+
+openButton.addEventListener('click', async () => {
+
+    if (opened) return;
+
+    opened = true;
+
+    // Start music and the cover video directly after the user's tap
+    music.volume = 0.65;
+    music.play().catch(error => {
+        console.log("Music playback:", error);
+    });
+
+    coverVideo.muted = true;
+    coverVideo.currentTime = 0;
+    coverVideo.play().catch(error => {
+        console.log("Cover video playback:", error);
+    });
+
+    // Reveal the invitation while its background video starts
+    video.play().catch(error => {
+        console.log("Background video playback:", error);
+    });
+
+    coverScreen.classList.add('opening');
+
+    setTimeout(() => {
+        coverScreen.classList.add('hidden');
+        invitation.classList.add('visible');
+        musicButton.classList.add('show');
+    }, 1200);
+
+});
+
+
+// COUNTDOWN TO THE WEDDING
+function updateCountdown() {
+    // 14 December 2026, 14:00 local time
+    const weddingDate = new Date(2026, 11, 14, 14, 0, 0).getTime();
+    const now = Date.now();
+    const distance = Math.max(0, weddingDate - now);
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById('days').textContent = String(days).padStart(2, '0');
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// MUSIC CONTROL
+
+musicButton.addEventListener('click', () => {
+
+    if (music.paused) {
+
+        music.play();
+
+        musicButton.textContent = '♪';
+
+    } else {
+
+        music.pause();
+
+        musicButton.textContent = '♫';
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
